@@ -94,7 +94,7 @@ configs: dict[str, Output] = {
     ".npmrc": symlink_to("npmrc"),
     ".profile": symlink_to("profile"),
     ".pythonrc": symlink_to("pythonrc"),
-    ".tmux.conf": symlink_to("tmux.conf"),
+    ".tmux.conf": render("tmux.conf.jinja"),
 }
 
 if environment.get().host == Host.APARTMANTWO:

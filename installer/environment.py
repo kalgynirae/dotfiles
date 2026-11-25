@@ -26,6 +26,7 @@ class Environment:
     keyrepeat_delay: int
     keyrepeat_rate: int
     monitors: str
+    shell_env_vars: list[str]
     terminal_app: str
     terminal_font: str
     terminal_font_size: str
@@ -67,6 +68,7 @@ class Environment:
             keyrepeat_delay=cast(int, config.get("keyrepeat_delay", 200)),
             keyrepeat_rate=cast(int, config.get("keyrepeat_rate", 50)),
             monitors=cast(str, config.get("monitors", "default")),
+            shell_env_vars=cast(list[str], config.get("shell_env_vars", "DARK_THEME,EDITOR,SHLVL,TERM".split(","))),
             terminal_app=cast(str, config.get("terminal_app", "ghostty")),
             terminal_font=cast(str, config.get("terminal_font", "Berkeley Mono")),
             terminal_font_size=cast(str, config.get("terminal_font_size", "14")),
