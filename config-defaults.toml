@@ -1,0 +1,17 @@
+cursor_size = 36
+cursor_theme = "Breeze_Light"
+gtk_theme = "Adwaita"
+icon_theme = "Adwaita"
+keyrepeat_delay = 200
+keyrepeat_rate = 50
+monitors = "default"
+shell_env_vars = ["DARK_THEME", "EDITOR", "SHLVL", "TERM"]
+terminal_app = "ghostty"
+terminal_font = "Berkeley Mono"
+terminal_font_size = "14"
+theme = "dark"
+ui_font_name = "Noto Sans"
+ui_font_size = "10"
+waybar_font_size = "14px"
+waybar_height = 24
+window_gap = 10

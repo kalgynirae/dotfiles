@@ -51,7 +51,7 @@ class Environment:
 
     @classmethod
     def load(cls, dry_run: bool) -> Environment:
-        config = cls.read_config_toml()
+        config = cls.read_config_tomls()
         colors = load_colors()
         host = Host.load()
         os = OS.load()
@@ -60,32 +60,34 @@ class Environment:
             colors=colors,
             host=host,
             os=os,
-            theme=Theme[cast(str, config.get("theme", "dark")).upper()],
-            cursor_size=cast(int, config.get("cursor_size", 36)),
-            cursor_theme=cast(str, config.get("cursor_theme", "Breeze_Light")),
-            gtk_theme=cast(str, config.get("gtk_theme", "Adwaita")),
-            icon_theme=cast(str, config.get("icon_theme", "Adwaita")),
-            keyrepeat_delay=cast(int, config.get("keyrepeat_delay", 200)),
-            keyrepeat_rate=cast(int, config.get("keyrepeat_rate", 50)),
-            monitors=cast(str, config.get("monitors", "default")),
-            shell_env_vars=cast(list[str], config.get("shell_env_vars", "DARK_THEME,EDITOR,SHLVL,TERM".split(","))),
-            terminal_app=cast(str, config.get("terminal_app", "ghostty")),
-            terminal_font=cast(str, config.get("terminal_font", "Berkeley Mono")),
-            terminal_font_size=cast(str, config.get("terminal_font_size", "14")),
-            ui_font_name=cast(str, config.get("ui_font_name", "Noto Sans")),
-            ui_font_size=cast(str, config.get("ui_font_size", "10")),
-            waybar_font_size=cast(str, config.get("waybar_font_size", "14px")),
-            waybar_height=cast(int, config.get("waybar_height", 24)),
-            window_gap=cast(int, config.get("window_gap", 10)),
+            theme=Theme[cast(str, config["theme"]).upper()],
+            cursor_size=cast(int, config["cursor_size"]),
+            cursor_theme=cast(str, config["cursor_theme"]),
+            gtk_theme=cast(str, config["gtk_theme"]),
+            icon_theme=cast(str, config["icon_theme"]),
+            keyrepeat_delay=cast(int, config["keyrepeat_delay"]),
+            keyrepeat_rate=cast(int, config["keyrepeat_rate"]),
+            monitors=cast(str, config["monitors"]),
+            shell_env_vars=cast(list[str], config["shell_env_vars"]),
+            terminal_app=cast(str, config["terminal_app"]),
+            terminal_font=cast(str, config["terminal_font"]),
+            terminal_font_size=cast(str, config["terminal_font_size"]),
+            ui_font_name=cast(str, config["ui_font_name"]),
+            ui_font_size=cast(str, config["ui_font_size"]),
+            waybar_font_size=cast(str, config["waybar_font_size"]),
+            waybar_height=cast(int, config["waybar_height"]),
+            window_gap=cast(int, config["window_gap"]),
         )
 
     @staticmethod
-    def read_config_toml() -> dict[str, bool | str]:
+    def read_config_tomls() -> dict[str, bool | str]:
+        config = tomli.loads(Path("config-defaults.toml").read_text())
         try:
-            data = Path("config.toml").read_text()
+            local_config = Path("config.toml").read_text()
         except FileNotFoundError:
-            return {}
-        return tomli.loads(data)
+            local_config = {}
+        config.update(tomli.loads(local_config))
+        return config
 
 
 def load_colors() -> dict[str, str]:
