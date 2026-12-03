@@ -1,308 +1,298 @@
-" kalgynirae's colorscheme
-hi clear
-let g:colors_name="kalgykai"
+vim.cmd.highlight("clear")
+vim.g.colors_name = "kalgykai"
 
-function! s:hi(group, guifg, guibg, guisp, gui)
-  let args = ""
-  if a:guifg != ""
-    let args = args." guifg=".a:guifg
-  endif
-  if a:guibg != ""
-    let args = args." guibg=".a:guibg
-  endif
-  if a:guisp != ""
-    let args = args." guisp=".a:guisp
-  endif
-  if a:gui != ""
-    let args = args." gui=".a:gui
-  endif
-  if args == ""
-    let args = "NONE"
-  else
-    let args = args." cterm=NONE"
-  endif
-  execute "hi" a:group args
-endfunction
-
-let s:none = ""
-let s:reset = "NONE"
-
-if &background == "dark"
-  let s:bg = "#{{ dark_bg }}"
-  let s:brightbg = "#{{ dark_brightbg }}"
-  let s:shadow = "#{{ dark_shadow }}"
-  let s:veryfaint = "#{{ dark_veryfaint }}"
-  let s:faint = "#{{ dark_faint }}"
-  let s:subtle = "#{{ dark_subtle }}"
-  let s:normal = "#{{ dark_normal }}"
-  let s:bright = "#{{ dark_bright }}"
-  let s:verybright = "#ffffff"
-  let s:red = "#{{ dark_red }}"
-  let s:orange = "#{{ dark_orange }}"
-  let s:yellow = "#{{ dark_yellow }}"
-  let s:green = "#{{ dark_green }}"
-  let s:cyan = "#{{ dark_cyan }}"
-  let s:blue = "#{{ dark_blue }}"
-  let s:violet = "#{{ dark_violet }}"
-  let s:magenta = "#{{ dark_magenta }}"
-  let s:brightred = "#{{ dark_red_bright }}"
-  let s:brightorange = "#{{ dark_orange_bright }}"
-  let s:brightyellow = "#{{ dark_yellow_bright }}"
-  let s:brightgreen = "#{{ dark_green_bright }}"
-  let s:brightcyan = "#{{ dark_cyan_bright }}"
-  let s:brightblue = "#{{ dark_blue_bright }}"
-  let s:brightviolet = "#{{ dark_violet_bright }}"
-  let s:brightmagenta = "#{{ dark_magenta_bright }}"
-  let s:dimred = "#{{ dark_red_dim }}"
-  let s:dimorange = "#{{ dark_orange_dim }}"
-  let s:dimyellow = "#{{ dark_yellow_dim }}"
-  let s:dimgreen = "#{{ dark_green_dim }}"
-  let s:dimcyan = "#{{ dark_cyan_dim }}"
-  let s:dimblue = "#{{ dark_blue_dim }}"
-  let s:dimviolet = "#{{ dark_violet_dim }}"
-  let s:dimmagenta = "#{{ dark_magenta_dim }}"
-  let s:bgred = "#{{ dark_red_bg }}"
-  let s:bgorange = "#{{ dark_orange_bg }}"
-  let s:bgyellow = "#{{ dark_yellow_bg }}"
-  let s:bggreen = "#{{ dark_green_bg }}"
-  let s:bgcyan = "#{{ dark_cyan_bg }}"
-  let s:bgblue = "#{{ dark_blue_bg }}"
-  let s:bgviolet = "#{{ dark_violet_bg }}"
-  let s:bgmagenta = "#{{ dark_magenta_bg }}"
-  let s:hlred = "#{{ dark_red_hl }}"
-  let s:hlorange = "#{{ dark_orange_hl }}"
-  let s:hlyellow = "#{{ dark_yellow_hl }}"
-  let s:hlgreen = "#{{ dark_green_hl }}"
-  let s:hlcyan = "#{{ dark_cyan_hl }}"
-  let s:hlblue = "#{{ dark_blue_hl }}"
-  let s:hlviolet = "#{{ dark_violet_hl }}"
-  let s:hlmagenta = "#{{ dark_magenta_hl }}"
+local c
+if vim.o.background == "dark" then
+  c = {
+    bg = "#{{ dark_bg }}",
+    brightbg = "#{{ dark_brightbg }}",
+    shadow = "#{{ dark_shadow }}",
+    veryfaint = "#{{ dark_veryfaint }}",
+    faint = "#{{ dark_faint }}",
+    subtle = "#{{ dark_subtle }}",
+    normal = "#{{ dark_normal }}",
+    bright = "#{{ dark_bright }}",
+    verybright = "#ffffff",
+    red = "#{{ dark_red }}",
+    orange = "#{{ dark_orange }}",
+    yellow = "#{{ dark_yellow }}",
+    green = "#{{ dark_green }}",
+    cyan = "#{{ dark_cyan }}",
+    blue = "#{{ dark_blue }}",
+    violet = "#{{ dark_violet }}",
+    magenta = "#{{ dark_magenta }}",
+    brightred = "#{{ dark_red_bright }}",
+    brightorange = "#{{ dark_orange_bright }}",
+    brightyellow = "#{{ dark_yellow_bright }}",
+    brightgreen = "#{{ dark_green_bright }}",
+    brightcyan = "#{{ dark_cyan_bright }}",
+    brightblue = "#{{ dark_blue_bright }}",
+    brightviolet = "#{{ dark_violet_bright }}",
+    brightmagenta = "#{{ dark_magenta_bright }}",
+    dimred = "#{{ dark_red_dim }}",
+    dimorange = "#{{ dark_orange_dim }}",
+    dimyellow = "#{{ dark_yellow_dim }}",
+    dimgreen = "#{{ dark_green_dim }}",
+    dimcyan = "#{{ dark_cyan_dim }}",
+    dimblue = "#{{ dark_blue_dim }}",
+    dimviolet = "#{{ dark_violet_dim }}",
+    dimmagenta = "#{{ dark_magenta_dim }}",
+    bgred = "#{{ dark_red_bg }}",
+    bgorange = "#{{ dark_orange_bg }}",
+    bgyellow = "#{{ dark_yellow_bg }}",
+    bggreen = "#{{ dark_green_bg }}",
+    bgcyan = "#{{ dark_cyan_bg }}",
+    bgblue = "#{{ dark_blue_bg }}",
+    bgviolet = "#{{ dark_violet_bg }}",
+    bgmagenta = "#{{ dark_magenta_bg }}",
+    hlred = "#{{ dark_red_hl }}",
+    hlorange = "#{{ dark_orange_hl }}",
+    hlyellow = "#{{ dark_yellow_hl }}",
+    hlgreen = "#{{ dark_green_hl }}",
+    hlcyan = "#{{ dark_cyan_hl }}",
+    hlblue = "#{{ dark_blue_hl }}",
+    hlviolet = "#{{ dark_violet_hl }}",
+    hlmagenta = "#{{ dark_magenta_hl }}",
+  }
 else
-  let s:bg = "#{{ light_bg }}"
-  let s:brightbg = "#{{ light_brightbg }}"
-  let s:shadow = "#{{ light_shadow }}"
-  let s:veryfaint = "#{{ light_veryfaint }}"
-  let s:faint = "#{{ light_faint }}"
-  let s:subtle = "#{{ light_subtle }}"
-  let s:normal = "#{{ light_normal }}"
-  let s:bright = "#{{ light_bright }}"
-  let s:verybright = "#000000"
-  let s:red = "#{{ light_red }}"
-  let s:orange = "#{{ light_orange }}"
-  let s:yellow = "#{{ light_yellow }}"
-  let s:green = "#{{ light_green }}"
-  let s:cyan = "#{{ light_cyan }}"
-  let s:blue = "#{{ light_blue }}"
-  let s:violet = "#{{ light_violet }}"
-  let s:magenta = "#{{ light_magenta }}"
-  let s:brightred = "#{{ light_red_bright }}"
-  let s:brightorange = "#{{ light_orange_bright }}"
-  let s:brightyellow = "#{{ light_yellow_bright }}"
-  let s:brightgreen = "#{{ light_green_bright }}"
-  let s:brightcyan = "#{{ light_cyan_bright }}"
-  let s:brightblue = "#{{ light_blue_bright }}"
-  let s:brightviolet = "#{{ light_violet_bright }}"
-  let s:brightmagenta = "#{{ light_magenta_bright }}"
-  let s:dimred = "#{{ light_red_dim }}"
-  let s:dimorange = "#{{ light_orange_dim }}"
-  let s:dimyellow = "#{{ light_yellow_dim }}"
-  let s:dimgreen = "#{{ light_green_dim }}"
-  let s:dimcyan = "#{{ light_cyan_dim }}"
-  let s:dimblue = "#{{ light_blue_dim }}"
-  let s:dimviolet = "#{{ light_violet_dim }}"
-  let s:dimmagenta = "#{{ light_magenta_dim }}"
-  let s:bgred = "#{{ light_red_bg }}"
-  let s:bgorange = "#{{ light_orange_bg }}"
-  let s:bgyellow = "#{{ light_yellow_bg }}"
-  let s:bggreen = "#{{ light_green_bg }}"
-  let s:bgcyan = "#{{ light_cyan_bg }}"
-  let s:bgblue = "#{{ light_blue_bg }}"
-  let s:bgviolet = "#{{ light_violet_bg }}"
-  let s:bgmagenta = "#{{ light_magenta_bg }}"
-  let s:hlred = "#{{ light_red_hl }}"
-  let s:hlorange = "#{{ light_orange_hl }}"
-  let s:hlyellow = "#{{ light_yellow_hl }}"
-  let s:hlgreen = "#{{ light_green_hl }}"
-  let s:hlcyan = "#{{ light_cyan_hl }}"
-  let s:hlblue = "#{{ light_blue_hl }}"
-  let s:hlviolet = "#{{ light_violet_hl }}"
-  let s:hlmagenta = "#{{ light_magenta_hl }}"
+  c = {
+    bg = "#{{ light_bg }}",
+    brightbg = "#{{ light_brightbg }}",
+    shadow = "#{{ light_shadow }}",
+    veryfaint = "#{{ light_veryfaint }}",
+    faint = "#{{ light_faint }}",
+    subtle = "#{{ light_subtle }}",
+    normal = "#{{ light_normal }}",
+    bright = "#{{ light_bright }}",
+    verybright = "#000000",
+    red = "#{{ light_red }}",
+    orange = "#{{ light_orange }}",
+    yellow = "#{{ light_yellow }}",
+    green = "#{{ light_green }}",
+    cyan = "#{{ light_cyan }}",
+    blue = "#{{ light_blue }}",
+    violet = "#{{ light_violet }}",
+    magenta = "#{{ light_magenta }}",
+    brightred = "#{{ light_red_bright }}",
+    brightorange = "#{{ light_orange_bright }}",
+    brightyellow = "#{{ light_yellow_bright }}",
+    brightgreen = "#{{ light_green_bright }}",
+    brightcyan = "#{{ light_cyan_bright }}",
+    brightblue = "#{{ light_blue_bright }}",
+    brightviolet = "#{{ light_violet_bright }}",
+    brightmagenta = "#{{ light_magenta_bright }}",
+    dimred = "#{{ light_red_dim }}",
+    dimorange = "#{{ light_orange_dim }}",
+    dimyellow = "#{{ light_yellow_dim }}",
+    dimgreen = "#{{ light_green_dim }}",
+    dimcyan = "#{{ light_cyan_dim }}",
+    dimblue = "#{{ light_blue_dim }}",
+    dimviolet = "#{{ light_violet_dim }}",
+    dimmagenta = "#{{ light_magenta_dim }}",
+    bgred = "#{{ light_red_bg }}",
+    bgorange = "#{{ light_orange_bg }}",
+    bgyellow = "#{{ light_yellow_bg }}",
+    bggreen = "#{{ light_green_bg }}",
+    bgcyan = "#{{ light_cyan_bg }}",
+    bgblue = "#{{ light_blue_bg }}",
+    bgviolet = "#{{ light_violet_bg }}",
+    bgmagenta = "#{{ light_magenta_bg }}",
+    hlred = "#{{ light_red_hl }}",
+    hlorange = "#{{ light_orange_hl }}",
+    hlyellow = "#{{ light_yellow_hl }}",
+    hlgreen = "#{{ light_green_hl }}",
+    hlcyan = "#{{ light_cyan_hl }}",
+    hlblue = "#{{ light_blue_hl }}",
+    hlviolet = "#{{ light_violet_hl }}",
+    hlmagenta = "#{{ light_magenta_hl }}",
+  }
 end
 
-" Note: use "nocombine" in the gui arg to override instead of combining
+local groups = {
+  Normal = {},
+  NormalFg = { fg = c.normal },
+  ColorColumn = { bg = c.brightbg },
+  Cursor = {},
+  CursorInsert = { bg = c.brightmagenta },
+  CursorReplace = { bg = c.brightmagenta },
+  CursorColumn = { bg = c.brightbg },
+  CursorLine = { bg = c.brightbg },
+  CursorLineNr = { fg = c.faint, bold = true },
+  GitGutterAddLineNr = { fg = c.green },
+  GitGutterChangeLineNr = { fg = c.yellow },
+  GitGutterChangeDeleteLineNr = { fg = c.orange },
+  GitGutterDeleteLineNr = { fg = c.red },
+  LineNr = { fg = c.faint },
+  SpellBad = { bg = c.bgred, sp = c.red, undercurl = true },
+  SpellCap = { bg = c.bgyellow, sp = c.yellow, undercurl = true },
+  SpellLocal = { bg = c.bgyellow, sp = c.yellow, undercurl = true },
+  SpellRare = { bg = c.bgyellow, sp = c.yellow, undercurl = true },
+  TabLine = { fg = c.subtle, bg = c.brightbg },
+  TabLineFill = { bg = c.brightbg },
+  TabLineSel = { bg = c.faint, bold = true },
+  TermCursor = { bg = c.brightviolet },
+  Visual = { fg = c.bright, bg = c.bg, reverse = true },
+  VisualNOS = { reverse = true },
 
-call s:hi("Normal",         s:reset,          s:reset,          s:none,           s:none)
-call s:hi("NormalFg",       s:normal,       s:reset,          s:none,           s:none)
-call s:hi("ColorColumn",    s:reset,          s:brightbg,       s:none,           s:none)
-call s:hi("Cursor",         s:none,           s:none,           s:none,           s:none)
-call s:hi("CursorInsert",   "bg",             s:brightmagenta,  s:none,           s:reset)
-call s:hi("CursorReplace",  "bg",             s:brightmagenta,  s:none,           s:reset)
-call s:hi("CursorColumn",   s:reset,          s:brightbg,       s:none,           s:none)
-call s:hi("CursorLine",     s:reset,          s:brightbg,       s:none,           s:none)
-call s:hi("CursorLineNr",   s:faint,      s:reset,          s:none,           "bold")
-call s:hi("GitGutterAddLineNr", s:green,      s:reset,          s:none,           s:none)
-call s:hi("GitGutterChangeLineNr", s:yellow,  s:reset,          s:none,           s:none)
-call s:hi("GitGutterChangeDeleteLineNr", s:orange, s:reset,     s:none,           s:none)
-call s:hi("GitGutterDeleteLineNr", s:red,     s:reset,          s:none,           s:none)
-call s:hi("LineNr",         s:faint,      s:reset,          s:none,           s:none)
-call s:hi("SpellBad",       s:reset,          s:bgred,          s:red,            s:none)
-call s:hi("SpellCap",       s:reset,          s:bgyellow,       s:yellow,         s:none)
-call s:hi("SpellLocal",     s:reset,          s:bgyellow,       s:yellow,         s:none)
-call s:hi("SpellRare",      s:reset,          s:bgyellow,       s:yellow,         s:none)
-call s:hi("TabLine",        s:subtle,          s:brightbg,         s:none,           s:none)
-call s:hi("TabLineFill",    s:reset,          s:brightbg,         s:none,           s:reset)
-call s:hi("TabLineSel",     s:reset,          s:faint,      s:none,           "bold")
-call s:hi("TermCursor",     "bg",             s:brightviolet,   s:none,           s:reset)
-call s:hi("Visual",         s:bright,       s:bg,       s:none,           "reverse")
-call s:hi("VisualNOS",      s:reset,          s:reset,          s:none,           "reverse")
+  DiagnosticError = { fg = c.brightred, italic = true },
+  DiagnosticWarn = { fg = c.brightorange, italic = true },
+  DiagnosticInfo = { fg = c.brightblue, italic = true },
+  DiagnosticHint = { fg = c.brightcyan, italic = true },
+  DiagnosticUnderlineError = { sp = c.brightred, underline = true },
+  DiagnosticUnderlineWarn = { sp = c.brightorange, underline = true },
+  DiagnosticUnderlineInfo = {},
+  DiagnosticUnderlineHint = {},
 
-call s:hi("DiagnosticError", s:brightred,     s:reset,          s:none,           "italic")
-call s:hi("DiagnosticWarn", s:brightorange,   s:reset,          s:none,           "italic")
-call s:hi("DiagnosticInfo", s:brightblue,     s:reset,          s:none,           "italic")
-call s:hi("DiagnosticHint", s:brightcyan,     s:reset,          s:none,           "italic")
-call s:hi("DiagnosticUnderlineError", s:none, s:none,           s:brightred,      "underline")
-call s:hi("DiagnosticUnderlineWarn", s:none,  s:none,           s:brightorange,   "underline")
-call s:hi("DiagnosticUnderlineInfo", s:none,  s:none,           s:none,           s:reset)
-call s:hi("DiagnosticUnderlineHint", s:none,  s:none,           s:none,           s:reset)
+  StatusLine = { bg = c.subtle, bold = true },
+  StatusLineNC = { fg = c.faint, bg = c.brightbg },
+  User1 = { fg = c.bg, bg = c.yellow, bold = true }, -- replace mode
+  User2 = { fg = c.bg, bg = c.green, bold = true }, -- insert mode
+  User3 = { fg = c.bg, bg = c.cyan, bold = true }, -- visual mode
+  User4 = { fg = c.bg, bg = c.blue, bold = true }, -- (unused)
+  User5 = { fg = c.bg, bg = c.violet, bold = true }, -- terminal mode
+  User6 = { fg = c.brightred, bg = c.faint, bold = true }, -- error count
+  User7 = { fg = c.brightorange, bg = c.faint, bold = true }, -- warning count
+  User8 = { fg = c.brightcyan, bg = c.faint, bold = true }, -- (unused)
+  User9 = { fg = c.brightblue, bg = c.faint, bold = true }, -- (unused)
 
-call s:hi("StatusLine",     s:reset,          s:subtle,          s:none,           "bold")
-call s:hi("StatusLineNC",   s:faint,      s:brightbg,         s:none,           s:reset)
-call s:hi("User1",          s:bg,       s:yellow,         s:none,           "bold")   " replace mode
-call s:hi("User2",          s:bg,       s:green,          s:none,           "bold")   " insert mode
-call s:hi("User3",          s:bg,       s:cyan,           s:none,           "bold")   " visual mode
-call s:hi("User4",          s:bg,       s:blue,           s:none,           "bold")   " (unused)
-call s:hi("User5",          s:bg,       s:violet,         s:none,           "bold")   " terminal mode
-call s:hi("User6",          s:brightred,      s:faint,      s:none,           "bold")   " error count
-call s:hi("User7",          s:brightorange,   s:faint,      s:none,           "bold")   " warning count
-call s:hi("User8",          s:brightcyan,     s:faint,      s:none,           "bold")   " (unused)
-call s:hi("User9",          s:brightblue,     s:faint,      s:none,           "bold")   " (unused)
+  Boolean = { fg = c.blue },
+  Character = { fg = c.yellow },
+  Comment = { fg = c.subtle },
+  Conditional = { fg = c.subtle, bold = true },
+  Constant = { fg = c.violet },
+  Debug = { fg = c.brightmagenta, bold = true },
+  Define = { fg = c.cyan },
+  Delimiter = { fg = c.subtle },
+  DiffAdd = { fg = c.green },
+  DiffChange = { fg = c.orange },
+  DiffDelete = { fg = c.red, bold = true },
+  DiffText = { fg = c.subtle, bold = true },
+  Directory = { fg = c.blue, bold = true },
+  Error = { bg = c.bgred },
+  ErrorMsg = { fg = c.brightred, italic = true },
+  Exception = { fg = c.subtle, bold = true },
+  Float = { fg = c.blue },
+  FoldColumn = { fg = c.faint },
+  Folded = { fg = c.faint },
+  Function = { fg = c.green },
+  Identifier = {},
+  Ignore = { fg = c.subtle },
+  Include = { fg = c.subtle, bold = true },
+  IncSearch = { bg = c.hlyellow },
+  Keyword = { fg = c.subtle, bold = true },
+  Label = { fg = c.subtle, bold = true },
+  Macro = { fg = c.magenta, italic = true },
+  MatchParen = { fg = c.brightorange, bold = true },
+  ModeMsg = { fg = c.brightyellow },
+  MoreMsg = { fg = c.brightyellow },
+  NonText = { fg = c.faint },
+  Number = { fg = c.blue },
+  Operator = { fg = c.subtle },
+  Pmenu = { bg = c.shadow },
+  PmenuSel = { bg = c.faint, bold = true },
+  PmenuSbar = { bg = c.brightbg },
+  PmenuThumb = { bg = c.green },
+  PreCondit = { fg = c.yellow, bold = true },
+  PreProc = { fg = c.violet, italic = true },
+  Question = { fg = c.cyan },
+  Repeat = { fg = c.subtle, bold = true },
+  Search = { bg = c.hlyellow },
+  SignColumn = { fg = c.blue },
+  Special = { fg = c.orange, italic = true },
+  SpecialChar = { fg = c.orange, italic = true },
+  SpecialComment = { fg = c.brightviolet },
+  SpecialKey = { fg = c.cyan, italic = true },
+  Statement = { fg = c.subtle, bold = true },
+  StorageClass = { fg = c.brightorange, italic = true },
+  String = { fg = c.yellow },
+  Structure = { fg = c.cyan },
+  Tag = { fg = c.blue, italic = true },
+  Title = { fg = c.brightorange, bold = true },
+  Todo = { fg = c.brightred, bold = true },
+  Type = { fg = c.cyan },
+  Typedef = { fg = c.cyan },
+  Underlined = { underline = true },
+  VertSplit = { fg = c.faint, bold = true },
+  WarningMsg = { fg = c.verybright, bold = true },
+  WildMenu = { fg = c.blue, bg = c.shadow },
+  diffAdded = { fg = c.green },
+  diffFile = { fg = c.bright, bold = true },
+  diffIndexLine = { fg = c.bright, bold = true },
+  diffLine = { fg = c.cyan },
+  diffNewFile = { fg = c.bright, bold = true },
+  diffRemoved = { fg = c.red },
+  diffSubname = { fg = c.bright, bold = true },
 
-call s:hi("Boolean",        s:blue,           s:reset,          s:none,           s:none)
-call s:hi("Character",      s:yellow,         s:reset,          s:none,           s:none)
-call s:hi("Comment",        s:subtle,          s:reset,          s:none,           s:none)
-call s:hi("Conditional",    s:subtle,          s:reset,          s:none,           "bold")
-call s:hi("Constant",       s:violet,         s:reset,          s:none,           s:none)
-call s:hi("Debug",          s:brightmagenta,  s:reset,          s:none,           "bold")
-call s:hi("Define",         s:cyan,           s:reset,          s:none,           s:none)
-call s:hi("Delimiter",      s:subtle,          s:reset,          s:none,           s:none)
-call s:hi("DiffAdd",        s:green,          s:reset,          s:none,           s:none)
-call s:hi("DiffChange",     s:orange,         s:reset,          s:none,           s:none)
-call s:hi("DiffDelete",     s:red,            s:reset,          s:none,           s:none)
-call s:hi("DiffText",       s:subtle,          s:reset,          s:none,           "bold")
-call s:hi("Directory",      s:blue,           s:reset,          s:none,           "bold")
-call s:hi("Error",          s:reset,          s:bgred,          s:none,           s:none)
-call s:hi("ErrorMsg",       s:brightred,      s:reset,          s:none,           "italic")
-call s:hi("Exception",      s:subtle,          s:reset,          s:none,           "bold")
-call s:hi("Float",          s:blue,           s:reset,          s:none,           s:none)
-call s:hi("FoldColumn",     s:faint,      s:reset,          s:none,           s:none)
-call s:hi("Folded",         s:faint,      s:reset,          s:none,           s:none)
-call s:hi("Function",       s:green,          s:reset,          s:none,           s:none)
-call s:hi("Identifier",     s:reset,          s:reset,          s:none,           s:none)
-call s:hi("Ignore",         s:subtle,          s:reset,          s:none,           s:none)
-call s:hi("Include",        s:subtle,          s:reset,          s:none,           "bold")
-call s:hi("IncSearch",      s:reset,          s:hlyellow,       s:none,           s:reset)
-call s:hi("Keyword",        s:subtle,          s:reset,          s:none,           "bold")
-call s:hi("Label",          s:subtle,          s:reset,          s:none,           "bold")
-call s:hi("Macro",          s:magenta,        s:reset,          s:none,           "italic")
-call s:hi("MatchParen",     s:brightorange,   s:reset,          s:none,           s:none)
-call s:hi("ModeMsg",        s:brightyellow,   s:reset,          s:none,           s:none)
-call s:hi("MoreMsg",        s:brightyellow,   s:reset,          s:none,           s:none)
-call s:hi("NonText",        s:faint,      s:reset,          s:none,           s:none)
-call s:hi("Number",         s:blue,           s:reset,          s:none,           s:none)
-call s:hi("Operator",       s:subtle,          s:reset,          s:none,           s:none)
-call s:hi("Pmenu",          s:reset,          s:shadow,      s:none,           s:none)
-call s:hi("PmenuSel",       s:reset,          s:faint,      s:none,           "bold")
-call s:hi("PmenuSbar",      s:reset,          s:brightbg,         s:none,           s:none)
-call s:hi("PmenuThumb",     s:reset,          s:green,          s:none,           s:none)
-call s:hi("PreCondit",      s:yellow,         s:reset,          s:none,           "bold")
-call s:hi("PreProc",        s:violet,         s:reset,          s:none,           "italic")
-call s:hi("Question",       s:cyan,           s:reset,          s:none,           s:none)
-call s:hi("Repeat",         s:subtle,          s:reset,          s:none,           "bold")
-call s:hi("Search",         s:reset,          s:hlyellow,       s:none,           s:none)
-call s:hi("SignColumn",     s:blue,           s:reset,          s:none,           s:none)
-call s:hi("Special",        s:orange,         s:reset,          s:none,           "italic")
-call s:hi("SpecialChar",    s:orange,         s:reset,          s:none,           "italic")
-call s:hi("SpecialComment", s:brightviolet,   s:reset,          s:none,           s:none)
-call s:hi("SpecialKey",     s:cyan,           s:reset,          s:none,           "italic")
-call s:hi("Statement",      s:subtle,          s:reset,          s:none,           "bold")
-call s:hi("StorageClass",   s:brightorange,   s:reset,          s:none,           "italic")
-call s:hi("String",         s:yellow,         s:reset,          s:none,           s:none)
-call s:hi("Structure",      s:cyan,           s:reset,          s:none,           s:none)
-call s:hi("Tag",            s:blue,           s:reset,          s:none,           "italic")
-call s:hi("Title",          s:brightorange,   s:reset,          s:none,           s:none)
-call s:hi("Todo",           s:brightred,      s:reset,          s:none,           s:none)
-call s:hi("Type",           s:cyan,           s:reset,          s:none,           s:reset)
-call s:hi("Typedef",        s:cyan,           s:reset,          s:none,           s:none)
-call s:hi("Underlined",     s:reset,          s:reset,          s:none,           "underline")
-call s:hi("VertSplit",      s:faint,      s:reset,          s:none,           "bold")
-call s:hi("WarningMsg",     s:verybright,   s:reset,          s:none,           "bold")
-call s:hi("WildMenu",       s:blue,           s:shadow,      s:none,           s:none)
-call s:hi("diffAdded",      s:green,          s:reset,          s:none,           s:none)
-call s:hi("diffFile",       s:bright,       s:reset,          s:none,           "bold")
-call s:hi("diffIndexLine",  s:bright,       s:reset,          s:none,           "bold")
-call s:hi("diffLine",       s:cyan,           s:reset,          s:none,           s:none)
-call s:hi("diffNewFile",    s:bright,       s:reset,          s:none,           "bold")
-call s:hi("diffRemoved",    s:red,            s:reset,          s:none,           s:none)
-call s:hi("diffSubname",    s:bright,       s:reset,          s:none,           "bold")
+  htmlLink = { underline = true },
 
-call s:hi("htmlLink",       s:reset,          s:reset,          "fg",             "underline")
+  Bold = { bold = true },
 
-call s:hi("Bold",           s:none,           s:none,           s:none,           "bold")
+  TSConstBuiltin = { fg = c.blue },
+  TSFuncBuiltin = { fg = c.green },
+  TSFuncMacro = { fg = c.violet },
+  TSFunction = { fg = c.green },
+  TSMethod = { fg = c.green },
+  TSParameter = { fg = c.subtle },
+  TSType = { fg = c.cyan },
+  TSVariable = { fg = c.normal },
 
-call s:hi("TSConstBuiltin", s:blue,           s:none,           s:none,           s:none)
-call s:hi("TSFuncBuiltin",  s:green,          s:none,           s:none,           s:none)
-call s:hi("TSFuncMacro",    s:violet,         s:none,           s:none,           s:none)
-call s:hi("TSFunction",     s:green,          s:none,           s:none,           s:none)
-call s:hi("TSMethod",       s:green,          s:none,           s:none,           s:none)
-call s:hi("TSParameter",    s:subtle,          s:none,           s:none,           s:none)
-call s:hi("TSType",         s:cyan,           s:none,           s:none,           s:none)
-call s:hi("TSVariable",     s:normal,       s:reset,          s:none,           s:none)
+  commentTSConstant = { link = "TSStrong" },
 
-hi link commentTSConstant TSStrong
+  docstring = { link = "Comment" },
+  pythonTSNone = { link = "TSParameter" },
+  pythonTSVariableBuiltin = { link = "TSParameter" },
 
-hi link docstring Comment
-hi link pythonTSNone TSParameter
-hi link pythonTSVariableBuiltin TSParameter
+  hgcommitAdded = { link = "DiffAdd" },
+  hgcommitChanged = { link = "DiffChange" },
+  hgcommitRemoved = { link = "DiffDelete" },
 
-hi link hgcommitAdded DiffAdd
-hi link hgcommitChanged DiffChange
-hi link hgcommitRemoved DiffDelete
+  phpMemberSelector = { link = "Delimiter" },
+  phpVarSelector = { link = "Identifier" },
 
-hi link phpMemberSelector Delimiter
-hi link phpVarSelector Identifier
+  rubyStringDelimiter = { link = "String" },
 
-hi link rubyStringDelimiter String
+  rustTSField = { link = "TSParameter" },
 
-hi link rustTSField TSParameter
+  helpNote = { link = "SpecialComment" },
+  vimCommentTitle = { link = "SpecialComment" },
+}
 
-hi link helpNote SpecialComment
-hi link vimCommentTitle SpecialComment
+for group, spec in pairs(groups) do
+  if spec["nocombine"] == nil then
+    spec["nocombine"] = true
+  end
+  vim.api.nvim_set_hl(0, group, spec)
+end
 
-" Note: TS highlight groups get linked to standard nvim groups by default, but
-" this seems to happen at some point after the colorscheme is loaded.
-" Sometimes I want to remove one of those links (so that highlighting can be
-" determined by *other* groups that the item may be in simultaneously). This
-" is the only way I've found that successfully gets rid of the link.
-augroup kalgykai
-  autocmd!
-  au BufEnter * hi link TSConstructor NONE
-  au BufEnter * hi link TSLiteral NONE
-  au BufEnter * hi link TSNamespace NONE
-augroup END
+-- Note: TS highlight groups get linked to standard nvim groups by default, but
+-- this seems to happen at some point after the colorscheme is loaded.
+-- Sometimes I want to remove one of those links (so that highlighting can be
+-- determined by *other* groups that the item may be in simultaneously). This
+-- is the only way I've found that successfully gets rid of the link.
+vim.api.nvim_create_autocmd("BufEnter", {
+  group = vim.api.nvim_create_augroup("kalgykai", {}),
+  callback = function()
+    vim.cmd([[
+      hi link TSConstructor NONE
+      hi link TSLiteral NONE
+      hi link TSNamespace NONE
+    ]])
+  end,
+})
 
-let g:terminal_color_0 = s:faint
-let g:terminal_color_1 = s:red
-let g:terminal_color_2 = s:green
-let g:terminal_color_3 = s:yellow
-let g:terminal_color_4 = s:blue
-let g:terminal_color_5 = s:magenta
-let g:terminal_color_6 = s:cyan
-let g:terminal_color_7 = s:bright
-let g:terminal_color_8 = s:subtle
-let g:terminal_color_9 = s:brightred
-let g:terminal_color_10 = s:brightgreen
-let g:terminal_color_11 = s:brightyellow
-let g:terminal_color_12 = s:brightblue
-let g:terminal_color_13 = s:brightmagenta
-let g:terminal_color_14 = s:brightcyan
-let g:terminal_color_15 = s:verybright
+vim.g.terminal_color_0 = c.faint
+vim.g.terminal_color_1 = c.red
+vim.g.terminal_color_2 = c.green
+vim.g.terminal_color_3 = c.yellow
+vim.g.terminal_color_4 = c.blue
+vim.g.terminal_color_5 = c.magenta
+vim.g.terminal_color_6 = c.cyan
+vim.g.terminal_color_7 = c.bright
+vim.g.terminal_color_8 = c.subtle
+vim.g.terminal_color_9 = c.brightred
+vim.g.terminal_color_10 = c.brightgreen
+vim.g.terminal_color_11 = c.brightyellow
+vim.g.terminal_color_12 = c.brightblue
+vim.g.terminal_color_13 = c.brightmagenta
+vim.g.terminal_color_14 = c.brightcyan
+vim.g.terminal_color_15 = c.verybright
