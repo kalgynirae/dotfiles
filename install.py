@@ -8,7 +8,7 @@ import subprocess
 from argparse import ArgumentParser
 from pathlib import Path
 
-from installer.actions import Output, gsettings_set, render, run, symlink_to
+from installer.actions import Output, delete, gsettings_set, render, run, symlink_to
 from installer.environment import OS, Environment, Host, Theme, environment
 from installer.logging import Result, step
 
@@ -65,7 +65,8 @@ configs: dict[str, Output] = {
     ".config/niri/config.kdl": render("niri.kdl.jinja"),
     ".config/nvim/after": symlink_to("nvim/after"),
     ".config/nvim/autoload": symlink_to("nvim/autoload"),
-    ".config/nvim/colors/kalgykai.vim": render("nvim/colors/kalgykai.vim.jinja"),
+    ".config/nvim/colors/kalgykai.vim": delete(),
+    ".config/nvim/colors/kalgykai.lua": render("nvim/colors/kalgykai.lua.jinja"),
     ".config/nvim/ftplugin": symlink_to("nvim/ftplugin"),
     ".config/nvim/init.lua": symlink_to("nvim/init.lua"),
     ".config/nvim/lua": symlink_to("nvim/lua"),
