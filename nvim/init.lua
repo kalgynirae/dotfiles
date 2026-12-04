@@ -134,7 +134,13 @@ local utils = require("telescope.utils")
 vim.pack.add{
   { src = "https://github.com/neovim/nvim-lspconfig" },
 }
--- TODO: lspconfig stuff?
+vim.lsp.enable('zls')
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = { "*.zig", "*.zon" },
+  callback = function(ev)
+    vim.lsp.buf.format()
+  end
+})
 
 vim.pack.add{
   { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
