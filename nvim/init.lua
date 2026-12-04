@@ -1,5 +1,4 @@
 vim.o.background = vim.env.DARK_THEME == "yes" and "dark" or "light"
-vim.o.colorcolumn = "89"
 vim.o.cursorline = true
 vim.o.guicursor = "n-v-sm:block-Cursor,i-c-ci-ve:ver20-CursorInsert,o-r-cr:hor20-CursorReplace,t:block"
 vim.o.guifont = "Berkeley Mono Variable"
@@ -26,7 +25,6 @@ vim.o.showbreak = "↪ "
 vim.o.list = true
 vim.opt.listchars = { tab = "‣ ", extends = "»", precedes = "«", nbsp = "‧", trail = "░" }
 
-vim.o.spell = true
 vim.o.spelllang = "en_us"
 vim.o.spelloptions = "camel"
 
