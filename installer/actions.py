@@ -40,6 +40,10 @@ def gsettings_set(path: str, value: str) -> None:
     run(["gsettings", "set", schema, key, value])
 
 
+def delete() -> Deleted:
+    return Deleted()
+
+
 def render(source_relpath: Path | str, *, mode: int | None = None) -> RenderedFile:
     return RenderedFile(Path.home() / "dotfiles" / source_relpath, mode=mode)
 
@@ -54,6 +58,19 @@ class Output(metaclass=ABCMeta):
 
     @abstractmethod
     def install(self, dest: Path) -> Result: ...
+
+
+@dataclass
+class Deleted(Output):
+    def install(self, dest: Path) -> Result:
+        if dest.is_file() or dest.is_symlink():
+            dest.unlink()
+            if environment.get().dry_run:
+                return Result.dry()
+            else:
+                return Result.changed()
+        else:
+            return Result.ok()
 
 
 @dataclass
