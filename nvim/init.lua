@@ -132,7 +132,18 @@ local utils = require("telescope.utils")
 vim.pack.add{
   { src = "https://github.com/neovim/nvim-lspconfig" },
 }
-vim.lsp.enable('zls')
+-- pyrefly
+vim.lsp.config("pyrefly", {
+  cmd = { "uv", "run", "pyrefly", "lsp" }
+})
+vim.lsp.enable("pyrefly")
+-- ruff
+vim.lsp.config("ruff", {
+  cmd = { "uv", "run", "ruff", "server" }
+})
+vim.lsp.enable("ruff")
+-- zls
+vim.lsp.enable("zls")
 vim.api.nvim_create_autocmd("BufWritePre", {
   pattern = { "*.zig", "*.zon" },
   callback = function(ev)
@@ -155,12 +166,15 @@ require("nvim-treesitter").install{
   "gitcommit",
   "gitignore",
   "html",
+  "html_tags",
   "htmldjango",
   "javascript",
   "jinja",
+  "jinja_inline",
   "jjdescription",
   "jq",
   "json",
+  "json5",
   "lua",
   "markdown",
   "python",
