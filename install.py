@@ -59,7 +59,7 @@ configs: dict[str, Output] = {
     ".config/hypr/hyprland.conf": delete(),
     ".config/imv/config": symlink_to("imv"),
     ".config/jj/config.toml": render("jj-config.toml.jinja"),
-    ".config/kitty/kitty.conf": render("kitty.conf.jinja"),
+    ".config/kitty/kitty.conf": delete(),
     ".config/mako/config": symlink_to("mako"),
     ".config/mpv/mpv.conf": symlink_to("mpv.conf"),
     ".config/niri/config.kdl": render("niri.kdl.jinja"),
@@ -163,13 +163,6 @@ with step("Install fonts"):
             changed = True
     if changed:
         run(["fc-cache"])
-
-with step("Reload kitty config"):
-    try:
-        run(["pkill", "-USR1", "kitty"])
-    except subprocess.CalledProcessError as e:
-        if e.returncode != 1:
-            raise
 
 with step("Reload systemd"):
     run(["systemctl", "--user", "daemon-reload"])
