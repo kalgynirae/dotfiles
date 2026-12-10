@@ -73,7 +73,7 @@ configs: dict[str, Output] = {
     ".config/qt5ct/qt5ct.conf": render("qt5ct.conf.jinja"),
     ".config/qt6ct/qt6ct.conf": render("qt6ct.conf.jinja"),
     ".config/ssh-with-dotfiles/collect": symlink_to("ssh-with-dotfiles/collect"),
-    ".config/sway/config": render("sway.jinja"),
+    ".config/sway/config": delete(),
     ".config/swaylock/config": symlink_to("swaylock"),
     ".config/systemd/user/app-com.mitchellh.ghostty.service.d/gtk-im-module.conf": symlink_to("ghostty/gtk-im-module.conf"),
     ".config/systemd/user/niri-workspace-manager.service": symlink_to("niri-workspace-manager/niri-workspace-manager.service"),

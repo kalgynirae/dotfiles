@@ -131,9 +131,6 @@ case $XDG_CURRENT_DESKTOP in
   niri)
     awww img ~/.cache/wallpaper.jpg
     ;;
-  sway)
-    systemctl --user try-restart swaybg
-    ;;
   *)
     gsettings set org.gnome.desktop.background picture-options "zoom"
     gsettings set org.gnome.desktop.background picture-uri "file://$HOME/.cache/wallpaper.jpg"
