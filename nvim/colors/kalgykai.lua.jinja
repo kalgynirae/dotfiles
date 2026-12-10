@@ -1,3 +1,4 @@
+-- vim: ft=lua
 vim.cmd.highlight("clear")
 vim.g.colors_name = "kalgykai"
 
@@ -109,8 +110,11 @@ else
 end
 
 local groups = {
+  ["@constructor"] = { link = "NONE" },
+  ["@variable"] = {},
+
   Normal = {},
-  NormalFg = { fg = c.normal },
+  NormalFg = {},
   ColorColumn = { bg = c.brightbg },
   Cursor = {},
   CursorInsert = { bg = c.brightmagenta },
@@ -130,7 +134,6 @@ local groups = {
   TabLine = { fg = c.subtle, bg = c.brightbg },
   TabLineFill = { bg = c.brightbg },
   TabLineSel = { bg = c.faint, bold = true },
-  TermCursor = { bg = c.brightviolet },
   Visual = { fg = c.bright, bg = c.bg, reverse = true },
   VisualNOS = { reverse = true },
 
@@ -258,27 +261,8 @@ local groups = {
 }
 
 for group, spec in pairs(groups) do
-  if spec["nocombine"] == nil then
-    spec["nocombine"] = true
-  end
   vim.api.nvim_set_hl(0, group, spec)
 end
-
--- Note: TS highlight groups get linked to standard nvim groups by default, but
--- this seems to happen at some point after the colorscheme is loaded.
--- Sometimes I want to remove one of those links (so that highlighting can be
--- determined by *other* groups that the item may be in simultaneously). This
--- is the only way I've found that successfully gets rid of the link.
-vim.api.nvim_create_autocmd("BufEnter", {
-  group = vim.api.nvim_create_augroup("kalgykai", {}),
-  callback = function()
-    vim.cmd([[
-      hi link TSConstructor NONE
-      hi link TSLiteral NONE
-      hi link TSNamespace NONE
-    ]])
-  end,
-})
 
 vim.g.terminal_color_0 = c.faint
 vim.g.terminal_color_1 = c.red
