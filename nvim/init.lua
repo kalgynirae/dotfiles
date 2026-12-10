@@ -40,7 +40,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- Custom shortcuts
-vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 vim.keymap.set("n", "<LocalLeader>c", "<Cmd>setlocal colorcolumn=<CR>")
 vim.keymap.set("n", "<LocalLeader>C", "<Cmd>call hexcolor#toggle()<CR>")
@@ -201,10 +200,12 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- Leader shortcuts
+vim.g.mapleader = " "
 vim.keymap.set("n", "<Leader>b", builtin.buffers)
 vim.keymap.set("n", "<Leader>d", vim.diagnostic.setloclist)
 vim.keymap.set("n", "<Leader>f", function() builtin.git_files{ hidden = true } end)
 vim.keymap.set("n", "<Leader>F", function() builtin.find_files{ hidden = true, no_ignore = true } end)
+vim.keymap.set("n", "<Leader>i", vim.show_pos)
 vim.keymap.set("n", "<Leader>l", "<c-l>")
 vim.keymap.set("n", "<Leader>/", builtin.live_grep)
 vim.keymap.set("n", '<Leader>"', "<Cmd>split +terminal<CR><Cmd>startinsert<CR>")
