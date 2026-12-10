@@ -4,7 +4,6 @@ if __name__ != "__main__":
     raise RuntimeError("You accidentally imported install.py somehow")
 
 import os
-import subprocess
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -118,10 +117,7 @@ for path in Path("units").iterdir():
 
 firefox_profile_dir = None
 for dir in (Path.home() / ".mozilla/firefox").iterdir():
-    if dir.name.endswith(".default-release"):
-        firefox_profile_dir = dir.relative_to(Path.home())
-        break
-    elif dir.name.endswith(".default"):
+    if dir.name.endswith(".default-release") or dir.name.endswith(".default"):
         firefox_profile_dir = dir.relative_to(Path.home())
         break
 if firefox_profile_dir:
@@ -148,7 +144,7 @@ with step("Apply gsettings"):
     gsettings_set("org.gnome.desktop.peripherals.keyboard.delay", str(environment.get().keyrepeat_delay))
     gsettings_set("org.gnome.desktop.peripherals.keyboard.repeat-interval", str(1000 // environment.get().keyrepeat_rate))
 
-with step("Complie terminfo definitions"):
+with step("Compile terminfo definitions"):
     run(
         ["tic", "-x", "-o", Path.home() / ".terminfo", "terminfos.ti"],
         env={"TERMINFO": "/usr/share/terminfo"},
