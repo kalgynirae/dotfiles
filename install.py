@@ -56,7 +56,7 @@ configs: dict[str, Output] = {
     ".config/helix/themes/kalgykai-dark.toml": render("helix/kalgykai-dark.toml.jinja"),
     ".config/helix/themes/kalgykai-light.toml": render("helix/kalgykai-light.toml.jinja"),
     ".config/helix/runtime/queries/comment/highlights.scm": symlink_to("helix/queries/comment/highlights.scm"),
-    ".config/hypr/hyprland.conf": render("hyprland.conf.jinja"),
+    ".config/hypr/hyprland.conf": delete(),
     ".config/imv/config": symlink_to("imv"),
     ".config/jj/config.toml": render("jj-config.toml.jinja"),
     ".config/kitty/kitty.conf": render("kitty.conf.jinja"),
@@ -163,12 +163,6 @@ with step("Install fonts"):
             changed = True
     if changed:
         run(["fc-cache"])
-
-with step("Reload hyprland config"):
-    try:
-        run(["hyprctl", "reload"])
-    except FileNotFoundError:
-        raise FileNotFoundError("hyprctl not found") from None
 
 with step("Reload kitty config"):
     try:

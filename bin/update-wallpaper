@@ -1,9 +1,6 @@
 #!/bin/bash
 
 case $XDG_CURRENT_DESKTOP in
-  Hyprland)
-    primarysize=$(hyprctl monitors -j | jq -r 'max_by(.width * .height)|"\(.width)x\(.height)"')
-    ;;
   niri)
     primarysize=$(niri msg --json outputs | jq -r '[.[]|.logical|values]|max_by(.width * .height)|"\(.width)x\(.height)"')
     ;;
@@ -131,7 +128,7 @@ render-quote "$dir/resized-lock.mpc" "$dir/wallpaper-lock.jpg"
 mv -t ~/.cache "$dir/wallpaper.jpg" "$dir/wallpaper-lock.jpg"
 
 case $XDG_CURRENT_DESKTOP in
-  Hyprland|niri)
+  niri)
     awww img ~/.cache/wallpaper.jpg
     ;;
   sway)
