@@ -106,6 +106,11 @@ if vim.g.neovide then
 end
 
 -- Plugins
+-- For its case-preserving :S command:
+vim.pack.add{
+  { src = "https://github.com/tpope/vim-abolish", version = "v1.2" },
+}
+
 vim.pack.add{
   { src = "https://github.com/nvim-mini/mini.nvim", version = "stable" },
 }
