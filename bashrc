@@ -35,7 +35,6 @@ alias ll='ls -l --human-readable'
 alias lolcat='lolcat -ft'
 alias ls='ls --color'
 alias now='date +%s'
-alias parallel='parallel --will-cite'
 alias py=python3
 alias quotes="sed \"s/^/'/; s/$/'/\""
 alias rm='rm --one-file-system'
