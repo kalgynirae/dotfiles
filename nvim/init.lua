@@ -60,14 +60,14 @@ vim.keymap.set("c", "<c-p>", "<Up>")
 vim.keymap.set("c", "<c-n>", "<Down>")
 
 -- Splits
-vim.keymap.set("n", "<c-h>", "<c-w>h")
-vim.keymap.set("n", "<c-j>", "<c-w>j")
-vim.keymap.set("n", "<c-k>", "<c-w>k")
-vim.keymap.set("n", "<c-l>", "<c-w>l")
-vim.keymap.set("t", "<c-h>", [[<c-\><c-n><c-h>]], { remap = true })
-vim.keymap.set("t", "<c-j>", [[<c-\><c-n><c-j>]], { remap = true })
-vim.keymap.set("t", "<c-k>", [[<c-\><c-n><c-k>]], { remap = true })
-vim.keymap.set("t", "<c-l>", [[<c-\><c-n><c-l>]], { remap = true })
+vim.keymap.set("n", "<a-h>", "<c-w>h")
+vim.keymap.set("n", "<a-j>", "<c-w>j")
+vim.keymap.set("n", "<a-k>", "<c-w>k")
+vim.keymap.set("n", "<a-l>", "<c-w>l")
+vim.keymap.set("t", "<a-h>", [[<c-\><c-o><c-h>]], { remap = true })
+vim.keymap.set("t", "<a-j>", [[<c-\><c-o><c-j>]], { remap = true })
+vim.keymap.set("t", "<a-k>", [[<c-\><c-o><c-k>]], { remap = true })
+vim.keymap.set("t", "<a-l>", [[<c-\><c-o><c-l>]], { remap = true })
 
 -- Tabs
 vim.keymap.set("n", "<c-n>", "<Cmd>tabnext<CR>")
@@ -130,8 +130,7 @@ vim.pack.add{
 }
 require("telescope").setup{
 }
-local builtin = require("telescope.builtin")
-local utils = require("telescope.utils")
+local telescope_builtin = require("telescope.builtin")
 
 vim.pack.add{
   { src = "https://github.com/neovim/nvim-lspconfig" },
@@ -206,22 +205,17 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Leader shortcuts
 vim.g.mapleader = " "
-vim.keymap.set("n", "<Leader>b", builtin.buffers)
+vim.keymap.set("n", "<Leader>a", vim.lsp.buf.code_action)
+vim.keymap.set("n", "<Leader>b", telescope_builtin.buffers)
 vim.keymap.set("n", "<Leader>d", vim.diagnostic.setloclist)
-vim.keymap.set("n", "<Leader>f", function() builtin.git_files{ hidden = true } end)
-vim.keymap.set("n", "<Leader>F", function() builtin.find_files{ hidden = true, no_ignore = true } end)
+vim.keymap.set("n", "<Leader>f", function() telescope_builtin.git_files{ hidden = true } end)
+vim.keymap.set("n", "<Leader>F", function() telescope_builtin.find_files{ hidden = true, no_ignore = true } end)
 vim.keymap.set("n", "<Leader>i", vim.show_pos)
-vim.keymap.set("n", "<Leader>l", "<c-l>")
-vim.keymap.set("n", "<Leader>/", builtin.live_grep)
+vim.keymap.set("n", "<Leader>r", vim.lsp.buf.rename)
+vim.keymap.set("n", "<Leader>/", telescope_builtin.live_grep)
 vim.keymap.set("n", '<Leader>"', "<Cmd>split +terminal<CR><Cmd>startinsert<CR>")
 vim.keymap.set("n", "<Leader>%", "<Cmd>vsplit +terminal<CR><Cmd>startinsert<CR>")
-vim.api.nvim_create_autocmd("LspAttach", {
-  group = vim.api.nvim_create_augroup("init-lspattach", { clear = true }),
-  callback = function(event)
-    vim.keymap.set("n", "<Leader>a", vim.lsp.buf.code_action)
-    vim.keymap.set("n", "<Leader>r", vim.lsp.buf.rename)
-
-    vim.keymap.set("n", "gd", vim.lsp.buf.definition)
-  end,
-})
-
+vim.keymap.set("n", "gd", vim.lsp.buf.definition)
+vim.keymap.set("n", "gi", vim.lsp.buf.implementation)
+vim.keymap.set("n", "gr", vim.lsp.buf.references)
+vim.keymap.set("n", "gt", vim.lsp.buf.type_definition)
