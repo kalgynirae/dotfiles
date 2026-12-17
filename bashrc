@@ -410,7 +410,7 @@ r() {
       if [[ -v TMUX ]]; then
         rename-tmux-window "$(basename "$repo")"
       else
-        tmux new-session -s "$(basename "$repo")" -A
+        tmux new-session -t "$(basename "$repo")"
       fi
     fi
   else
