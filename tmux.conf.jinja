@@ -40,8 +40,8 @@ set -g status-right-length 100
 set -g window-status-current-format "#I:#W#{?window_zoomed_flag,[Z],}"
 set -g window-status-format "#I:#W#{?window_zoomed_flag,[Z],}"
 set -g wrap-search off
-set -ga update-environment "{{ shell_env_vars | join(',') }}"
-set -s default-terminal "tmux-256color"
+set -ga update-environment "{{ shell_env_vars | select("ne", "TERM") | join(',') }}"
+set -s default-terminal "tmux-256color-custom"
 set -s escape-time 0
 set -s focus-events on
 set -s set-clipboard on
