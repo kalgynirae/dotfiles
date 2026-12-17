@@ -10,6 +10,7 @@ vim.o.signcolumn = "yes"
 vim.o.smartcase = true
 vim.o.splitbelow = true
 vim.o.splitright = true
+vim.o.switchbuf = "usetab"
 vim.o.undofile = true
 vim.o.updatetime = 500
 
@@ -208,6 +209,7 @@ vim.g.mapleader = " "
 vim.keymap.set("n", "<Leader>a", vim.lsp.buf.code_action)
 vim.keymap.set("n", "<Leader>b", telescope_builtin.buffers)
 vim.keymap.set("n", "<Leader>d", vim.diagnostic.setloclist)
+vim.keymap.set("n", "<Leader>D", vim.diagnostic.setqflist)
 vim.keymap.set("n", "<Leader>f", function() telescope_builtin.git_files{ hidden = true } end)
 vim.keymap.set("n", "<Leader>F", function() telescope_builtin.find_files{ hidden = true, no_ignore = true } end)
 vim.keymap.set("n", "<Leader>i", vim.show_pos)
