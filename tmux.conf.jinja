@@ -20,8 +20,14 @@ bind -T copy-mode-vi Home send-keys -X start-of-line
 bind -T copy-mode-vi PageDown send-keys -X page-down
 bind -T copy-mode-vi PageUp send-keys -X page-up
 bind -T copy-mode-vi x send-keys -X select-line
-bind-key -T copy-mode-vi WheelUpPane select-pane \; send-keys -X -N1 scroll-up
-bind-key -T copy-mode-vi WheelDownPane select-pane \; send-keys -X -N1 scroll-down
+bind -T copy-mode-vi WheelUpPane select-pane \; send-keys -X -N1 scroll-up
+bind -T copy-mode-vi WheelDownPane select-pane \; send-keys -X -N1 scroll-down
+bind -T root M-H select-pane -L
+bind -T root M-J select-pane -D
+bind -T root M-K select-pane -U
+bind -T root M-L select-pane -R
+bind -T root M-N next-window
+bind -T root M-P previous-window
 
 set -g allow-passthrough all
 set -g automatic-rename off
